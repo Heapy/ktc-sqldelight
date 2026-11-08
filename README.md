@@ -2,7 +2,7 @@
 
 SQLDelight code generation for JetBrains Kotlin Toolchain. Extracted from
 [Kotgent](https://github.com/Heapy/kotgent), with configurable database names and source directories.
-Pinned to Kotlin Toolchain **0.13.0**, Kotlin **2.4.20**, SQLDelight **2.3.2** and SQLite dialect **3.38**.
+Pinned to Kotlin Toolchain **0.13.0**, Kotlin **2.4.20**, SQLDelight **2.4.1** and SQLite dialect **3.38**.
 
 ## Install
 
@@ -69,7 +69,7 @@ update through `ktc-plugins update sqldelight`, review its diff, then run your a
 - `.sqm` migrations are not generated or verified. Applications own database upgrades; a generated
   schema for a fresh database does not establish upgrade correctness.
 - No multi-database dependencies or platform-specific source-set configuration.
-- The Gradle-free compiler environment is adapted from SQLDelight 2.3.2. Its optimistic-lock annotator
+- The Gradle-free compiler environment is adapted from SQLDelight 2.3.2 and updated for the 2.4.1 API. Its optimistic-lock annotator
   is unavailable in the selected compiler artifacts and is omitted. See `NOTICE` and its source header.
 
 This is an independent integration, not an official JetBrains or SQLDelight plugin. Distribution is

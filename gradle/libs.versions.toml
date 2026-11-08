@@ -1,12 +1,12 @@
 [versions]
-sqldelight = "2.3.2"
-sql-psi = "0.7.3"
+sqldelight = "2.4.1"
+sql-psi = "0.8.1"
 
 [libraries]
 compiler-core = { module = "app.cash.sqldelight:core", version.ref = "sqldelight" }
 compiler-env = { module = "app.cash.sqldelight:compiler-env", version.ref = "sqldelight" }
 sqlite-dialect = { module = "app.cash.sqldelight:sqlite-3-38-dialect", version.ref = "sqldelight" }
-sql-psi = { module = "app.cash.sql-psi:environment", version.ref = "sql-psi" }
+sql-psi = { module = "dev.lysine.sql-psi:environment", version.ref = "sql-psi" }
 runtime = { module = "app.cash.sqldelight:runtime", version.ref = "sqldelight" }
 native-driver = { module = "app.cash.sqldelight:native-driver", version.ref = "sqldelight" }
 sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "sqldelight" }
