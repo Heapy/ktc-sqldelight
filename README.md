@@ -2,7 +2,7 @@
 
 SQLDelight code generation for JetBrains Kotlin Toolchain. Extracted from
 [Kotgent](https://github.com/Heapy/kotgent), with configurable database names and source directories.
-Pinned to Kotlin Toolchain **0.13.0**, Kotlin **2.4.20**, SQLDelight **2.4.1** and SQLite dialect **3.38**.
+Pinned to Kotlin Toolchain **0.14.1**, Kotlin **2.4.20**, SQLDelight **2.4.1** and SQLite dialect **3.38**.
 
 ## Install
 
