@@ -27,8 +27,8 @@ jobs:
           checks: tests
       - name: Validate producer packaging
         run: |
-          curl --fail --location --output /tmp/ktc-plugins https://github.com/Heapy/ktc-plugins/releases/download/v0.3.0/ktc-plugins
-          printf '%s\n' 'c69aa086f8f554f0097a4cbe14f6f85e00fa034c338252a1d13604fca432ac5e  /tmp/ktc-plugins' | shasum -a 256 -c -
+          curl --fail --location --output /tmp/ktc-plugins https://github.com/Heapy/ktc-plugins/releases/download/v0.4.0/ktc-plugins
+          printf '%s\n' '3b0ca95b59e77144e7ae9af139458bad3de6d6bcf90b53af9c14e077904d344d  /tmp/ktc-plugins' | shasum -a 256 -c -
           chmod +x /tmp/ktc-plugins
           /tmp/ktc-plugins validate
       - name: Test installation and exported runtime libraries

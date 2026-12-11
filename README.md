@@ -2,21 +2,21 @@
 
 SQLDelight code generation for JetBrains Kotlin Toolchain. Extracted from
 [Kotgent](https://github.com/Heapy/kotgent), with configurable database names and source directories.
-Pinned to Kotlin Toolchain **0.14.1**, Kotlin **2.4.20**, SQLDelight **2.4.1** and SQLite dialect **3.38**.
+Tested with Kotlin Toolchain **0.15.0**, Kotlin **2.5.0**, SQLDelight **2.4.1** and SQLite dialect **3.38**.
 
 ## Install
 
-Use [ktc-plugins 0.3.0 or newer](https://github.com/Heapy/ktc-plugins/releases/tag/v0.3.0)
+Use [ktc-plugins 0.4.0 or newer](https://github.com/Heapy/ktc-plugins/releases/tag/v0.4.0)
 from the consuming project:
 
 ```sh
-./ktc-plugins add Heapy/ktc-sqldelight --branch main --enable-in .
+./ktc-plugins add Heapy/ktc-sqldelight --tag v0.2.1 --enable-in .
 ```
 
 Use your module path instead of `.` for a non-root module. The installer vendors the plugin sources,
 registers the module, imports explicitly exported library aliases, and pins the producer commit and
 catalog in its lockfile. Commit the installed sources, manifests, catalog and project configuration.
-For a specific revision use `--commit <full-40-character-SHA>` instead of `--branch main`.
+For a specific revision use `--commit <full-40-character-SHA>` instead of `--tag v0.2.1`.
 
 Configure the consuming `module.yaml`:
 
@@ -53,8 +53,8 @@ compiler aliases to literal coordinates and exports these consumer aliases using
 | `$libs.ktc.sqldelight.sqlite.driver` | `app.cash.sqldelight:sqlite-driver` (JVM/JDBC) |
 | `$libs.ktc.sqldelight.coroutines.extensions` | `app.cash.sqldelight:coroutines-extensions` |
 
-The producer descriptor remains `schemaVersion: 1`. Lockfiles with `catalog.versionRefs` require
-ktc-plugins 0.3.0 or newer; upgrade consumer launchers before updating an existing installation.
+The producer descriptor uses `schemaVersion: 1` with `testedKtcVersions`. Upgrade the installer
+to 0.4.0 or newer before updating an existing installation.
 
 Exports only add catalog entries. Applications explicitly select module dependencies and platform
 drivers. Use the exported aliases to keep declared versions aligned; separate literal dependencies or
@@ -86,7 +86,7 @@ ktc-plugins validate
 The example uses a custom schema directory and database class, compiles the generated Kotlin, creates
 an actual in-memory SQLite database with the matching JDBC driver, and executes typed queries.
 Generator tests cover invalid SQL diagnostics and removal of stale generated sources. CI runs the
-build and tests on Linux and macOS, and validates packaging using ktc-plugins 0.3.0.
+build and tests on Linux and macOS, and validates packaging using ktc-plugins 0.4.0.
 It also runs `kotlinr scripts/test-install.main.kts /path/to/ktc-plugins`: this installs the exact producer commit
 into a fresh consumer, checks that all four exports share the producer’s SQLDelight version, preserves
 unrelated catalog entries across offline sync, and repeats the SQLite test using exported aliases.

@@ -2,6 +2,7 @@ schemaVersion: 1
 plugins:
   sqldelight:
     module: plugins/sqldelight
+    testedKtcVersions: ["0.14.1", "0.15.0"]
     licenseFiles: [LICENSE, NOTICE]
     catalog:
       file: gradle/libs.versions.toml
